@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lead Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .header a:hover {
+            text-decoration: underline;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .percent {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .hot .value {
+            color: #e53e3e;
+        }
+
+        .warm .value {
+            color: #f59e0b;
+        }
+
+        .cold .value {
+            color: #3b82f6;
+        }
+
+        .total .value {
+            color: #667eea;
+        }
+
+        .leads {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f9fafb;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.hot {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge.warm {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.cold {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>📊 Lead Dashboard</h1>
+        <a href="/">← Back to Chat</a>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card total">
+            <h3>Total Leads</h3>
+            <div class="value">{{ stats.total }}</div>
+        </div>
+        <div class="stat-card hot">
+            <h3>Hot Leads</h3>
+            <div class="value">{{ stats.hot }}</div>
+            <div class="percent">{{ stats.hot_percent }}%</div>
+        </div>
+        <div class="stat-card warm">
+            <h3>Warm Leads</h3>
+            <div class="value">{{ stats.warm }}</div>
+            <div class="percent">{{ stats.warm_percent }}%</div>
+        </div>
+        <div class="stat-card cold">
+            <h3>Cold Leads</h3>
+            <div class="value">{{ stats.cold }}</div>
+            <div class="percent">{{ stats.cold_percent }}%</div>
+        </div>
+    </div>
+
+    <div class="leads">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Budget</th>
+                    <th>Location</th>
+                    <th>Timeline</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lead in leads %}
+                <tr>
+                    <td><strong>{{ lead.name or 'N/A' }}</strong></td>
+                    <td>
+                        {{ lead.email or 'N/A' }}<br>
+                        <small style="color:#888;">{{ lead.phone or 'N/A' }}</small>
+                    </td>
+                    <td>${{ "{:,}".format(lead.budget_min or 0) }} - ${{ "{:,}".format(lead.budget_max or 0) }}</td>
+                    <td>{{ lead.location or 'N/A' }}</td>
+                    <td>{{ lead.timeline or 'N/A' }}</td>
+                    <td><strong>{{ lead.score }}</strong>/100</td>
+                    <td><span class="badge {{ lead.status }}">{{ lead.status }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
